@@ -67,12 +67,12 @@ public class PalindromeLinkedList {
 		Node next = null;
 		Node current = head;
 
-		while (current.next != null) {
+		while (current != null) {
 
-			next = current.next;// 40
-			current.next = prev;// null
-			prev = current;// 10
-			current = next;// 40
+			next = current.next;
+			current.next = prev;
+			prev = current;
+			current = next;
 		}
 
 		return prev;
@@ -81,11 +81,13 @@ public class PalindromeLinkedList {
 	public static void main(String[] args) {
 
 		PalindromeLinkedList palindromeLinkedList = new PalindromeLinkedList();
-		palindromeLinkedList.insert(10);
-		palindromeLinkedList.insert(40);
-		palindromeLinkedList.insert(60);
-		palindromeLinkedList.insert(70);
-		palindromeLinkedList.insert(80);
+		palindromeLinkedList.insert(1);
+		palindromeLinkedList.insert(2);
+		palindromeLinkedList.insert(0);
+		palindromeLinkedList.insert(2);
+		palindromeLinkedList.insert(1);
+		
+		System.out.println(palindromeLinkedList.isPalindrome());
 	}
 
 }
